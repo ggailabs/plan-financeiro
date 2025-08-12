@@ -1,0 +1,64 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #fafafa;
+  color: #333;
+}
+
+/* Estilo personalizado para inputs */
+.input-multiplique {
+  @apply border border-multiplique-secondary rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-multiplique-primary focus:border-transparent;
+}
+
+/* Botões personalizados */
+.btn-primary {
+  @apply bg-multiplique-primary text-white px-6 py-2 rounded-lg hover:bg-multiplique-dark transition-colors duration-200 font-medium;
+}
+
+.btn-secondary {
+  @apply bg-multiplique-secondary text-multiplique-dark px-6 py-2 rounded-lg hover:bg-multiplique-accent hover:text-white transition-colors duration-200 font-medium;
+}
+
+/* Cards */
+.card-multiplique {
+  @apply bg-white rounded-xl shadow-sm border border-gray-100 p-6;
+}
+
+/* Gradientes personalizados */
+.gradient-multiplique {
+  background: linear-gradient(135deg, #8B4513 0%, #CD853F 100%);
+}
+
+/* Animações suaves */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8B4513;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #654321;
+}
