@@ -1,0 +1,22 @@
+Perfil investidor:,% ideal,Tipo de investimento,,Tipo de investimento,,Perfil do investidor,,Tipo de empréstimo,,Perfil (Reserva da Paz),Multiplicador,,Meses,,Quesito antes,Nota
+Ultra conservadora,65%,Títulos públicos federais,,Renda fixa (Títulos públicos federais),,Ultra conservadora,,Habitação,,CLT,6,,Janeiro,,1. ME,1
+Ultra conservadora,30%,Renda fixa com garantia do FGC,,Renda fixa (com garantia do FGC),,Conservadora,,Transporte,,Servidora pública,6,,Fevereiro,,2. S&MF,1
+Ultra conservadora,5%,Renda fixa sem garantia do FGC,,Renda fixa (sem garantia do FGC),,Moderada,,Formação,,Empresária,12,,Março,,3. GRA,1
+Conservadora,35%,Títulos públicos federais,,Renda fixa (Bonds - Internacional),,Carteira sofisticada,,Empréstimo pessoal,,Autônoma,12,,Abril,,4. GRPOU,1
+Conservadora,45%,Renda fixa com garantia do FGC,,Renda variável (Ações - Nacional),,Cenário de juros baixo,,Consignado,,Profissional liberal,12,,Maio,,5. GRPAS,1
+Conservadora,20%,Renda fixa sem garantia do FGC,,Renda variável (ETF - Nacional),,,,Consórcio,,Em transição,18,,Junho,,6. GFE,1
+Moderada,45%,Renda fixa com garantia do FGC,,Renda variável (Fundos Imobiliários - FIIs),,,,Cartão de crédito,,,,,Julho,,7. BUCD,1
+Moderada,20%,Renda fixa sem garantia do FGC,,Renda variável (BDR - Nacional),,,,Cheque especial,,,,,Agosto,,8. DTF,1
+Moderada,20%,Renda variável (Nacional),,Renda variável (Criptomoeda),,,,Outros,,,,,Setembro,,9. RP,1
+Moderada,12%,Renda variável (Internacional),,Renda variável (Reits - Internacional),,,,,,,,,Outubro,,10. GPS,1
+Moderada,3%,Criptomoeda,,Renda variável (ETF - Internacional),,,,,,,,,Novembro,,Quesito depois,Nota
+Carteira sofisticada,35%,Renda fixa com garantia do FGC,,Renda variável (Ações - Internacional),,,,,,,,,Dezembro,,1. ME,1
+Carteira sofisticada,20%,Renda fixa sem garantia do FGC,,Fundos (Renda fixa),,,,,,,,,,,2. S&MF,1
+Carteira sofisticada,40%,Renda variável,,Fundos (Multimercado),,,,,,,,,,,3. GRA,1
+Carteira sofisticada,5%,Criptomoeda,,Fundos (Ações),,,,,,,,,,,4. GRPOU,1
+Cenário de juros baixo,15%,Renda fixa com garantia do FGC,,,,,,,,,,,,,5. GRPAS,1
+Cenário de juros baixo,40%,Renda variável (ETF - Nacional),,,,,,,,,,,,,6. GFE,1
+Cenário de juros baixo,20%,Renda variável (Ações - Nacional),,,,,,,,,,,,,7. BUCD,1
+Cenário de juros baixo,20%,Renda variável (Fundos Imobiliários - FIIs),,,,,,,,,,,,,8. DTF,1
+Cenário de juros baixo,5%,Criptomoeda,,,,,,,,,,,,,9. RP,1
+,,,,,,,,,,,,,,,10. GPS,1

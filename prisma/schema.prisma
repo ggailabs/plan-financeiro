@@ -1,0 +1,135 @@
+// schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Modelo central para usuários
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  googleId      String?   @unique // ID do provedor Google OAuth
+  phoneNumber   String?   @unique // Número de WhatsApp para identificação do agente
+  
+  // Relação com os outros modelos
+  transactions  Transaction[]
+  budgets       Budget[]
+  investments   Investment[]
+  financialGoals FinancialGoal[]
+  rodaDaVidaEntries RodaDaVidaEntry[]
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+// Modelo para transações (unifica receitas e despesas)
+model Transaction {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  
+  type        TransactionType // ENUM: 'INCOME' ou 'EXPENSE'
+  amount      Float
+  description String
+  date        DateTime  // Data em que a transação ocorreu
+  
+  categoryId  String?
+  category    Category? @relation(fields: [categoryId], references: [id])
+
+  createdAt   DateTime  @default(now())
+  
+  @@index([userId])
+}
+
+// Categorias de despesas/receitas (ex: Habitação, Alimentação)
+model Category {
+  id            String    @id @default(cuid())
+  name          String
+  type          TransactionType // Para saber se é uma categoria de receita ou despesa
+  
+  // Um usuário pode ter categorias customizadas no futuro
+  // userId        String? 
+  // user          User?     @relation(fields: [userId], references: [id])
+
+  transactions  Transaction[]
+  budgets       Budget[]
+}
+
+// Orçamentos mensais por categoria (o "Planejado")
+model Budget {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  
+  categoryId  String
+  category    Category  @relation(fields: [categoryId], references: [id])
+  
+  amount      Float
+  month       Int       // 1 a 12
+  year        Int
+
+  createdAt   DateTime  @default(now())
+
+  @@unique([userId, categoryId, month, year]) // Garante um orçamento por categoria/mês/usuário
+}
+
+// Investimentos do usuário
+model Investment {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+  
+  type          String    // Ex: "Renda Fixa", "Ações Nacionais"
+  description   String
+  initialValue  Float
+  purchaseDate  DateTime
+  
+  createdAt     DateTime  @default(now())
+}
+
+// Metas financeiras
+model FinancialGoal {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+  
+  description   String
+  targetAmount  Float
+  deadline      DateTime
+  
+  createdAt     DateTime  @default(now())
+}
+
+// Registros da Roda da Vida
+model RodaDaVidaEntry {
+  id            String    @id @default(cuid())
+  userId        String
+  user          User      @relation(fields: [userId], references: [id])
+  
+  date          DateTime
+  
+  // Notas de 1 a 10 para cada quesito
+  mentalidadeEnriquecedora Int
+  sonhosMetasFinanceiras   Int
+  geracaoRendaAtiva        Int
+  geracaoRendaPoupada      Int
+  geracaoRendaPassiva      Int
+  gestaoFinanceira         Int
+  bomUsoCartao             Int
+  dominioTecnologias       Int
+  reservaDaPaz             Int
+  gestaoPatrimonial        Int
+  
+  createdAt     DateTime  @default(now())
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
